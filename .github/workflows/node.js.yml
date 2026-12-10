@@ -50,5 +50,4 @@ jobs:
       shell: powershell
       working-directory: ""
       run:
-        git init
-        git status
+        git reset --hard HEAD^
