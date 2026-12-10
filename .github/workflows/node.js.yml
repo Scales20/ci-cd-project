@@ -47,7 +47,7 @@ jobs:
     if: ${{ needs.build.result != 'success' }}
     steps:
     - name: Revert commit when it contains errors
-      shell: bash
-      working-directory: "~/HVA/Jaar 4/Social-Impact-Apps/ci-cd-project"
+      shell: powershell
+      working-directory: "C:/Users/niels/HVA/Jaar 4/Social-Impact-Apps/ci-cd-project"
       run:
         git status
