@@ -15,30 +15,30 @@ function App() {
   const [multiplicationResult, setMultiplicationResult] = useState("");
   const [divisionResult, setDivisionResult] = useState("");
 
-  useEffect(() => {
+  const handleAddition = () => {
     let sum = number1 + number2;
     setAdditionResult(sum);
-  }, [number1, number2])
+  }
 
-  useEffect(() => {
+  const handleSubtraction = () => {
     let sum = number3 - number4;
     setSubtractionResult(sum);
-  }, [number3, number4])
+  }
 
-  useEffect(() => {
+  const handleMultiplication = () => {
     let sum = number5 * number6;
     setMultiplicationResult(sum);
-  }, [number5, number6])
+  }
 
-  useEffect(() => {
+  const handleDivision = () => {
     let sum = 0;
-    if (number8 !== 0 ) {
+    if (number8 !== 0 && number8 !== null) {
       sum = number7 / number8;
     } else {
       sum = 0;
     }
     setDivisionResult(sum);
-  }, [number7, number8])
+  }
 
   return (
     <div className="App">
@@ -48,38 +48,42 @@ function App() {
 
       <b>Addition:</b>
       <form id="addition">
-        <input id="number1Addition" onChange={e => setNumber1(Number(e.target.value))} type="text"></input>
+        <input id="number1Addition" data-testid="number1Addition" onChange={e => setNumber1(Number(e.target.value))} type="text"></input>
 
-        <input id="number2Addition" onChange={e => setNumber2(Number(e.target.value))} type="text"></input>
+        <input id="number2Addition" data-testid="number2Addition" onChange={e => setNumber2(Number(e.target.value))} type="text"></input>
       </form>
-      Result: {additionResult}
+      <button id="additionButton" data-testid="additionButton" onClick={handleAddition}>Calculate</button>
+      <div id="additionResult" data-testid="additionResult">Result: {additionResult}</div>
 
       <br />
       <b>Subtraction:</b>
-      <form id="addition">
-        <input id="number1Addition" onChange={e => setNumber3(Number(e.target.value))} type="text"></input>
+      <form id="subtraction">
+        <input id="number1Subtraction" onChange={e => setNumber3(Number(e.target.value))} type="text"></input>
 
-        <input id="number2Addition" onChange={e => setNumber4(Number(e.target.value))} type="text"></input>
+        <input id="number2Subtraction" onChange={e => setNumber4(Number(e.target.value))} type="text"></input>
       </form>
-      Result: {subtractionResult}
+      <button id="subtractionButton" onClick={handleSubtraction}>Calculate</button>
+      <div id="subtractionResult">Result: {subtractionResult}</div>
 
       <br />
       <b>Multiplication:</b>
-      <form id="addition">
-        <input id="number1Addition" onChange={e => setNumber5(Number(e.target.value))} type="text"></input>
+      <form id="multiplication">
+        <input id="number1Multiplication" onChange={e => setNumber5(Number(e.target.value))} type="text"></input>
 
-        <input id="number2Addition" onChange={e => setNumber6(Number(e.target.value))} type="text"></input>
+        <input id="number2Multiplication" onChange={e => setNumber6(Number(e.target.value))} type="text"></input>
       </form>
-      Result: {multiplicationResult}
+      <button id="multiplicationButton" onClick={handleMultiplication}>Calculate</button>
+      <div id="multiplicationResult">Result: {multiplicationResult}</div>
 
       <br />
       <b>Division:</b>
-      <form id="addition">
-        <input id="number1Addition" onChange={e => setNumber7(Number(e.target.value))} type="text"></input>
+      <form id="division">
+        <input id="number1Division" data-testid="number1Division" onChange={e => setNumber7(Number(e.target.value))} type="text"></input>
 
-        <input id="number2Addition" onChange={e => setNumber8(Number(e.target.value))} type="text"></input>
+        <input id="number2Division" data-testid="number2Division" onChange={e => setNumber8(Number(e.target.value))} type="text"></input>
       </form>
-      Result: {divisionResult}
+      <button id="divisionButton" data-testid="divisionButton" onClick={handleDivision}>Calculate</button>
+      <div id="divisionResult">Result: {divisionResult}</div>
     </div>
   );
 }
