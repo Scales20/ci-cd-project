@@ -1,0 +1,6 @@
+{
+    "sonarlint.connectedMode.project": {
+        "connectionId": "http-localhost-9000",
+        "projectKey": "Scales20_ci-cd-project_994699c5-96d9-40b6-bd59-fb9bba488a8a"
+    }
+}
