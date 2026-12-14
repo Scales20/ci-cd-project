@@ -5,3 +5,4 @@ Dockerfile
 .gitignore
 *.md
 .env
+sonar-project.properties

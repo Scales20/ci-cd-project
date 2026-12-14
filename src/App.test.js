@@ -16,7 +16,7 @@ test('addition works correctly', () => {
   fireEvent.change(field2, {target: {value: 5}});
   fireEvent.click(additionButton);
   const expectedElement = screen.getByText("Result: 8");
-  expect(expectedElement.toBeInTheDocument);
+  expect(expectedElement).toBeInTheDocument();
 })
 
 test('division by zero is handled gracefully', () => {
@@ -28,7 +28,7 @@ test('division by zero is handled gracefully', () => {
   fireEvent.change(field2, {target: {value: 0}});
   fireEvent.click(additionButton);
   const expectedElement = screen.getByText("Result: 0");
-  expect(expectedElement.toBeInTheDocument);
+  expect(expectedElement).toBeInTheDocument();
 })
 
 test('division by null value is handled gracefully', () => {
@@ -38,5 +38,5 @@ test('division by null value is handled gracefully', () => {
   fireEvent.change(field1, {target: {value: 3}});
   fireEvent.click(additionButton);
   const expectedElement = screen.getByText("Result: 0");
-  expect(expectedElement.toBeInTheDocument);
+  expect(expectedElement).toBeInTheDocument();
 })
