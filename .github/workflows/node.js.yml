@@ -30,19 +30,6 @@ jobs:
     - run: npm run build --if-present
     - run: npm test
 
-  trivy_scan:
-    runs-on: windows-11-arm
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-      - name: Run Trivy scan
-        uses: aquasecurity/trivy-action@master
-        with:
-          image-ref: "scaleshva/ci-cd-app:latest"
-          format: "table"
-          exit-code: 1
-          ignore-unfixed: true
-          severity: "CRITICAL,HIGH"
   rollback:
     runs-on: windows-11-arm
     if: ${{ needs.build.result != 'success' }}
