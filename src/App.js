@@ -10,10 +10,16 @@ function App() {
   const [number6, setNumber6] = useState(null);
   const [number7, setNumber7] = useState(null);
   const [number8, setNumber8] = useState(null);
+  const [number9, setNumber9] = useState(null);
+  const [number10, setNumber10] = useState(null);
+  const [number11, setNumber11] = useState(null);
+
   const [additionResult, setAdditionResult] = useState("");
   const [subtractionResult, setSubtractionResult] = useState("");
   const [multiplicationResult, setMultiplicationResult] = useState("");
   const [divisionResult, setDivisionResult] = useState("");
+  const [exponentiationResult, setexponentiationResult] = useState("");
+  const [cubingResult, setCubingResult] = useState("");
 
   const handleAddition = () => {
     let sum = number1 + number2;
@@ -40,11 +46,31 @@ function App() {
     setDivisionResult(sum);
   }
 
+  const handleexponentiation = () => {
+    let exponente = 0;
+
+    exponente = number9 ** number10;
+
+    if (number10 > 200) {
+      setexponentiationResult("The exponent is too high");
+    } else {
+      setexponentiationResult(exponente);
+    }
+  }
+
+  const handleCubing = () => {
+    let cube = 0;
+
+    cube = number11 ** 3;
+
+    setCubingResult(cube);
+  } 
+
   return (
     <div className="App">
       <h1>Calculation app</h1>
 
-      <p>This app functions as a simple calculator, which allows basic arithmetic; more advanced functions, such as squaring, cubing, tetration, etc., and the n<sup>th</sup> root of numbers, will be implemented later on.</p>
+      <p>This app functions as a simple calculator, which allows basic arithmetic; more advanced functions, such as exponentiation, cubing, tetration, etc., and the n<sup>th</sup> root of numbers, will be implemented later on.</p>
 
       <b>Addition:</b>
       <form id="addition">
@@ -84,6 +110,24 @@ function App() {
       </form>
       <button id="divisionButton" data-testid="divisionButton" onClick={handleDivision}>Calculate</button>
       <div id="divisionResult">Result: {divisionResult}</div>
+
+      <br />
+      <b>Exponentiation:</b>
+      <form id="exponentiation">
+        <input id="number1exponentiation" data-testid="number1exponentiation" onChange={e => setNumber9(Number(e.target.value))} type="text"></input>
+
+        <input id="number2exponentiation" data-testid="number2exponentiation" onChange={e => setNumber10(Number(e.target.value))} type="text"></input>
+      </form>
+      <button id="exponentiationButton" data-testid="exponentiationButton" onClick={handleexponentiation}>Calculate</button>
+      <div id="exponentiationResult">Result: {exponentiationResult}</div>
+
+      <br />
+      <b>Cubing:</b>
+      <form id="cubing">
+        <input id="number1Cubing" data-testid="number1Cubing" onChange={e => setNumber11(Number(e.target.value))} type="text"></input>
+      </form>
+      <button id="cubingButton" data-testid="cubingButton" onClick={handleCubing}>Calculate</button>
+      <div id="cubingResult">Result: {cubingResult}</div>
     </div>
   );
 }
